@@ -65,7 +65,7 @@ jobs:
             --security-opt label=disable \
             -v ./output/iso:/output \
             -v /var/lib/containers/storage:/var/lib/containers/storage \
-            quay.io/centos-bootc/bootc-image-builder:latest \
+            ghcr.io/osbuild/bootc-image-builder:latest \
             --type iso \
             --rootfs ext4 \
             ghcr.io/edwardwoodhub/my-fedora-lxqt-cloud:latest
@@ -126,7 +126,7 @@ jobs:
             --security-opt label=disable \
             -v ./output/qcow2:/output \
             -v /var/lib/containers/storage:/var/lib/containers/storage \
-            quay.io/centos-bootc/bootc-image-builder:latest \
+            ghcr.io/osbuild/bootc-image-builder:latest \
             --type qcow2 \
             --rootfs ext4 \
             ghcr.io/edwardwoodhub/my-fedora-lxqt-cloud:latest
