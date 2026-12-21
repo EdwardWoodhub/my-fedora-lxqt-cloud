@@ -160,8 +160,5 @@ jobs:
       - name: Push Images to Registries (GHCR & ACR)
         if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
         run: |
-          echo "Pushing directly to Aliyun ACR..."
-          sudo podman push ${{ secrets.ALIYUN_ACR_REGISTRY }}/edwardwoodhub/my-fedora-lxqt-cloud:latest
-
           echo "Pushing to GHCR..."
           sudo podman push ghcr.io/edwardwoodhub/my-fedora-lxqt-cloud:latest
