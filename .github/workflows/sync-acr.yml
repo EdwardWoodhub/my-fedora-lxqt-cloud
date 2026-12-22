@@ -15,5 +15,12 @@ on:
 jobs:
   sync-to-acr:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    permissions:
+      packages: read
+      contents: write
     uses: EdwardWoodhub/.github/.github/workflows/sync-ghcr-to-acr_v2.yml@main
+    with:
+      source_tag: ${{ inputs.tag || 'latest' }}
+      timeout_minutes: 90
+      update_latest_release: true # 不需要把层数/体积追加到 Release 就改成 false
     secrets: inherit
